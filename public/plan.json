@@ -1,0 +1,358 @@
+{
+ "version": "2026-12-10",
+ "start": "2026-12-07",
+ "race": "2027-05-29",
+ "raceTime": "12:00",
+ "weeks": [
+  {
+   "v": "50",
+   "km": 73,
+   "tag": "",
+   "days": [
+    "8 lugnt",
+    "Hälle 12,6",
+    "10 lugnt",
+    "2x15' tröskel 4:03–4:06, 3' vila (12)",
+    "Vila",
+    "22 lugnt",
+    "8 vagn"
+   ]
+  },
+  {
+   "v": "51",
+   "km": 66,
+   "tag": "",
+   "days": [
+    "5 lugnt + styrka",
+    "Hälle 13",
+    "8 lugnt",
+    "4x8' tröskel, 75\" vila (11)",
+    "Vila / styrka",
+    "24, sista 5 steady 4:40",
+    "5 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "52",
+   "km": 55,
+   "tag": "Avlast",
+   "days": [
+    "4 lugnt + styrka",
+    "Hälle (kort, jul) 11",
+    "6 lugnt",
+    "20' tröskel (10)",
+    "Vila / styrka",
+    "20 lugnt/vagn",
+    "4 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "53",
+   "km": 68,
+   "tag": "",
+   "days": [
+    "6 lugnt + styrka",
+    "Hälle 13",
+    "8 lugnt",
+    "3x12' tröskel, 2' vila (12)",
+    "Vila / styrka",
+    "24 lugnt",
+    "5 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "1",
+   "km": 72,
+   "tag": "",
+   "days": [
+    "7 lugnt + styrka",
+    "Hälle 13",
+    "9 lugnt",
+    "2x15' tröskel, 3' vila (12)",
+    "Vila / styrka",
+    "25, sista 6 steady",
+    "6 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "2",
+   "km": 75,
+   "tag": "",
+   "days": [
+    "8 lugnt + styrka",
+    "Hälle 13",
+    "11 lugnt",
+    "5x6' tröskel + 6 strides (11)",
+    "Vila / styrka",
+    "26 m 3x3 km MP",
+    "6 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "3",
+   "km": 62,
+   "tag": "Avlast",
+   "days": [
+    "6 lugnt + styrka",
+    "Hälle 12",
+    "8 lugnt",
+    "20' tröskel (10)",
+    "Vila / styrka",
+    "20 lugnt",
+    "6 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "4",
+   "km": 77,
+   "tag": "",
+   "days": [
+    "8 lugnt + styrka",
+    "Hälle 13",
+    "11 lugnt",
+    "3x12' tröskel (12)",
+    "Vila / styrka",
+    "27 m 2x5 km MP",
+    "6 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "5",
+   "km": 80,
+   "tag": "",
+   "days": [
+    "8 lugnt + styrka",
+    "Hälle 13",
+    "11 lugnt",
+    "8 km MP (12)",
+    "Vila / styrka",
+    "28 progressivt sista 5",
+    "8 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "6",
+   "km": 84,
+   "tag": "",
+   "days": [
+    "9 lugnt + styrka",
+    "Hälle 14",
+    "12 lugnt",
+    "4x10' tröskel (13)",
+    "Vila / styrka",
+    "28 m 3x5 km MP",
+    "8 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "7",
+   "km": 68,
+   "tag": "Avlast",
+   "days": [
+    "7 lugnt + styrka",
+    "Hälle 12",
+    "10 lugnt",
+    "2x15' tröskel (11)",
+    "Vila / styrka",
+    "22 lugnt",
+    "6 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "8",
+   "km": 85,
+   "tag": "",
+   "days": [
+    "8 lugnt + styrka",
+    "Hälle 14",
+    "11 lugnt",
+    "10 km MP (14)",
+    "Vila / styrka",
+    "30 lugnt",
+    "8 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "9",
+   "km": 88,
+   "tag": "Kontrollpunkt",
+   "days": [
+    "10 lugnt + styrka",
+    "Hälle 14",
+    "13 lugnt",
+    "5x2 km tröskel, 90\" vila (14)",
+    "Vila / styrka",
+    "29 m 2x7 km MP",
+    "8 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "10",
+   "km": 70,
+   "tag": "Avlast + test",
+   "days": [
+    "10 lugnt + styrka",
+    "Hälle 12",
+    "11 lugnt",
+    "3x10' tröskel (11)",
+    "Vila / styrka",
+    "5K-test/parkrun (8)",
+    "18 lugnt"
+   ]
+  },
+  {
+   "v": "11",
+   "km": 88,
+   "tag": "",
+   "days": [
+    "8 lugnt + styrka",
+    "Hälle 14",
+    "11 lugnt",
+    "12 km MP (16)",
+    "Vila / styrka",
+    "32 lugnt",
+    "7 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "12",
+   "km": 92,
+   "tag": "",
+   "days": [
+    "11 lugnt + styrka",
+    "Hälle 14",
+    "14 lugnt",
+    "3x3 km tröskel (13)",
+    "Vila / styrka",
+    "30 m 3x6 km MP",
+    "10 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "13",
+   "km": 90,
+   "tag": "",
+   "days": [
+    "9 lugnt + styrka",
+    "Hälle 14",
+    "12 lugnt",
+    "14 km MP (18)",
+    "Vila / styrka",
+    "30, sista 10 MP",
+    "7 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "14",
+   "km": 72,
+   "tag": "Minitaper",
+   "days": [
+    "12 lugnt + styrka",
+    "Hälle (halv) 11",
+    "10 lugnt",
+    "6x1 km 10K-fart, lätt (10)",
+    "Vila",
+    "Varvetmilen 10K (15)",
+    "14 lugnt"
+   ]
+  },
+  {
+   "v": "15",
+   "km": 90,
+   "tag": "",
+   "days": [
+    "10 lugnt + styrka",
+    "Hälle 14",
+    "13 lugnt",
+    "4x10' tröskel (13)",
+    "Vila / styrka",
+    "32 m 16 km MP, gel",
+    "8 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "16",
+   "km": 93,
+   "tag": "Topp",
+   "days": [
+    "9 lugnt + styrka",
+    "Hälle 14",
+    "12 lugnt",
+    "12 km MP (16)",
+    "Vila / styrka",
+    "33 lugnt + strides",
+    "9 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "17",
+   "km": 75,
+   "tag": "Avlast",
+   "days": [
+    "9 lugnt + styrka",
+    "Hälle 12",
+    "12 lugnt",
+    "3x10' tröskel (11)",
+    "Vila / styrka",
+    "24 lugnt",
+    "7 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "18",
+   "km": 90,
+   "tag": "",
+   "days": [
+    "9 lugnt + styrka",
+    "Hälle 14",
+    "8 lugnt",
+    "2x6 km MP (16)",
+    "Vila / styrka",
+    "34 m 20 km MP, tävlingsfrukost",
+    "9 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "19",
+   "km": 72,
+   "tag": "Nedtrappning",
+   "days": [
+    "7 lugnt + styrka",
+    "Hälle 13",
+    "8 lugnt",
+    "3x3 km tröskel (13)",
+    "Vila / styrka",
+    "24 m 8 km MP",
+    "7 lugnt/vagn"
+   ]
+  },
+  {
+   "v": "20",
+   "km": 60,
+   "tag": "Göteborgsvarvet",
+   "days": [
+    "6 lugnt + lätt styrka",
+    "Hälle halvt (10)",
+    "7 lugnt",
+    "5 km MP + strides (11)",
+    "Vila",
+    "Göteborgsvarvet fullt (25)",
+    "Vila eller 20' jogg"
+   ]
+  },
+  {
+   "v": "21",
+   "km": 62,
+   "tag": "Lopp",
+   "days": [
+    "Vila",
+    "30' lugnt (6)",
+    "8 m 3x1 km MP",
+    "5 lugnt + 4x100",
+    "Vila",
+    "Stockholm Marathon 12:00 (42,2)",
+    "–"
+   ]
+  }
+ ]
+}
