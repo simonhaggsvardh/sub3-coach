@@ -23,8 +23,8 @@ async function tokenCall(env, params) {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
-      client_id: env.STRAVA_CLIENT_ID,
-      client_secret: env.STRAVA_CLIENT_SECRET,
+      client_id: String(env.STRAVA_CLIENT_ID).trim(),
+      client_secret: String(env.STRAVA_CLIENT_SECRET).trim(),
       ...params,
     }),
   });
@@ -41,10 +41,13 @@ export default {
     // Bara anrop från appen själv
     const origin = req.headers.get("origin");
     if (origin && origin !== url.origin) return json({ error: "forbidden" }, 403);
-    if (!env.STRAVA_CLIENT_ID || !env.STRAVA_CLIENT_SECRET)
-      return json({ error: "Strava-nycklarna saknas i Cloudflare" }, 500);
+    const missing = ["STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET"].filter((k) => !env[k]);
+    if (missing.length) {
+      const found = Object.keys(env).filter((k) => k !== "ASSETS").join(", ") || "inga";
+      return json({ error: `Saknas i Cloudflare: ${missing.join(", ")}. Workern ser: ${found}` }, 500);
+    }
 
-    if (url.pathname === "/api/config") return json({ client_id: env.STRAVA_CLIENT_ID });
+    if (url.pathname === "/api/config") return json({ client_id: String(env.STRAVA_CLIENT_ID).trim() });
 
     if (url.pathname === "/api/token" && req.method === "POST") {
       const { code } = await req.json().catch(() => ({}));

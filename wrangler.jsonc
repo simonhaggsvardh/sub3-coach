@@ -8,5 +8,7 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Behåll variabler som lagts in i Cloudflare-panelen vid varje ny deploy
+  "keep_vars": true
 }
