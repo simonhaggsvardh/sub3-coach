@@ -1,8 +1,31 @@
 {
- "version": "2026-12-10",
+ "version": "2026-12-12",
  "start": "2026-12-07",
  "race": "2027-05-29",
  "raceTime": "12:00",
+ "races": [
+  {
+   "name": "Varvetmilen",
+   "date": "2027-04-10",
+   "goal": "Fullt. ≤ 37:00 = sub 3 på spår"
+  },
+  {
+   "name": "Göteborgsvarvet",
+   "date": "2027-05-22",
+   "goal": "Fullt, start 4:02–4:05. <1:25 = sub 3 realistiskt"
+  },
+  {
+   "name": "Stockholm Marathon",
+   "date": "2027-05-29",
+   "time": "12:00",
+   "goal": "A <3:00 · B 3:00–3:05"
+  },
+  {
+   "name": "Stockholm Halvmarathon",
+   "date": "2027-08-21",
+   "goal": "PB-försök. Efter maran, fritt från maranplanen"
+  }
+ ],
  "weeks": [
   {
    "v": "50",

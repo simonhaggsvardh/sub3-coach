@@ -147,11 +147,7 @@ textarea{min-height:80px;resize:vertical}
 <div class="card"><div class="sec"><h2>Hälle-tisdagar</h2></div>
 <p><b>Bas och uppbyggnad:</b> klubbens pass, tak 3:40/km på 3–6 min.<br><b>Specifik:</b> långa intervaller mot 3:58–4:05, korta som de är.<br><b>Nedtrappning:</b> halva antalet, samma fart.<br><b>Dagen efter:</b> alltid lugnt, ≥ 5:20/km.</p></div>
 <div class="card"><div class="sec"><h2>Lopp</h2></div>
-<table><tbody>
-<tr><td>Varvetmilen</td><td class="n">10 apr</td><td>Fullt. ≤ 37:00 = sub 3 på spår</td></tr>
-<tr><td>Göteborgsvarvet</td><td class="n">22 maj</td><td>Fullt, start 4:02–4:05. &lt;1:25 = sub 3 realistiskt</td></tr>
-<tr><td>Stockholm Marathon</td><td class="n">29 maj 12:00</td><td>A &lt;3:00 · B 3:00–3:05</td></tr>
-</tbody></table></div>
+<table><tbody id="races"></tbody></table></div>
 <p class="note" id="planv"></p>
 </section>
 </div>
@@ -366,7 +362,9 @@ function head(){
   const n=Math.round((RACE-today)/864e5);document.getElementById("cdn").textContent=n>0?n:"0";
   document.getElementById("prog").style.width=Math.max(0,Math.min(100,(today-START)/(RACE-START)*100))+"%";
 }
-function render(){head();renderIdag();renderVecka();renderPlan();renderInst()}
+function renderRaces(){const el=document.getElementById("races");if(!el)return;
+  el.innerHTML=(PLAN.races||[]).map(r=>{const dt=pd(r.date),past=dt<today;return '<tr style="'+(past?"opacity:.45":"")+'"><td>'+esc(r.name)+'</td><td class="n">'+fmt(dt)+(r.time?" "+esc(r.time):"")+'</td><td>'+esc(r.goal||"")+'</td></tr>'}).join("")}
+function render(){head();renderRaces();renderIdag();renderVecka();renderPlan();renderInst()}
 function toggle(k){const d=byKey[k];if(!d)return;S[k]={...(S[k]||{}),done:!isDone(d)};save(k);render()}
 function show(v){document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));window.scrollTo(0,0);drawRhr();drawVol()}
 
