@@ -1,5 +1,5 @@
 {
- "version": "2026-12-12",
+ "version": "2026-12-14",
  "start": "2026-12-07",
  "race": "2027-05-29",
  "raceTime": "12:00",
@@ -26,6 +26,86 @@
    "goal": "PB-försök. Efter maran, fritt från maranplanen"
   }
  ],
+ "gym": {
+  "note": "Två pass i veckan, A och B växelvis. A är det tyngre passet och görs efter ett lugnt pass. B är kortare och går att göra hemma.",
+  "sessions": [
+   {
+    "id": "A",
+    "name": "Gym A",
+    "sub": "Tyngre · ca 40 min",
+    "ex": [
+     [
+      "RDL",
+      "3 × 6–8",
+      "Tungt, 2 reps kvar. Neutral rygg, höften bakåt."
+     ],
+     [
+      "Bulgarisk utfallsböj",
+      "3 × 6–8 / ben",
+      "Hantlar. Knät i linje med tårna."
+     ],
+     [
+      "Chins",
+      "3 × 5–8",
+      "Lägg till vikt när 8 går lätt."
+     ],
+     [
+      "Axelpress",
+      "3 × 6–8",
+      "Hantlar eller stång, stående."
+     ],
+     [
+      "Enbens tåhävning",
+      "3 × 12–15 / ben",
+      "Långsamt ner, gärna med vikt."
+     ]
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Gym B",
+    "sub": "Kortare · 30–40 min, funkar hemma",
+    "ex": [
+     [
+      "Hip thrusts",
+      "3 × 8–12",
+      "Paus 1 s i toppen."
+     ],
+     [
+      "Bakåtutfall",
+      "3 × 8 / ben",
+      "Kontrollerat, lätt vikt."
+     ],
+     [
+      "Armhävningar",
+      "3 × max − 2",
+      "Stoppa 2 reps före utmattning."
+     ],
+     [
+      "Chins",
+      "3 × max − 2",
+      "Lättare än i A."
+     ],
+     [
+      "Sidoplanka",
+      "2 × 30–45 s / sida",
+      "Rak linje fot–axel."
+     ]
+    ]
+   }
+  ],
+  "blocks": {
+   "Bas": "3 set, bygg upp vikterna. 2 reps kvar i varje set.",
+   "Uppbyggnad": "3 set, öka vikten när du klarar övre repintervallet.",
+   "Specifik": "2 set, behåll vikterna. Inget gym dagen före långpass med MP.",
+   "Nedtrappning": "1–2 lätta set. Inget tungt de sista 10 dagarna före loppet."
+  },
+  "rules": [
+   "Aldrig till utmattning: lämna alltid 1–2 reps.",
+   "Gymmet får inte förstöra löpningen. Är benen tunga till nästa kvalitetspass: minska ett set.",
+   "Värm upp 5 min och kör ett lätt set av första övningen."
+  ]
+ },
  "weeks": [
   {
    "v": "50",

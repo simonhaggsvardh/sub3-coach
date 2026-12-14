@@ -102,7 +102,7 @@ td.n{white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:12.5px}
 .note{font-size:12px;color:var(--dim);margin:8px 2px 0}
 p{margin:6px 0}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:8px 12px calc(env(safe-area-inset-bottom) + 8px);background:linear-gradient(180deg,transparent,var(--bg) 35%)}
-nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(18,21,27,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:5px}
+nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(18,21,27,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:5px}
 .tab{appearance:none;border:0;background:none;color:var(--mute);font:600 12px Inter,sans-serif;min-height:52px;border-radius:15px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tab[aria-current=true]{color:var(--ink);background:rgba(255,90,54,.16)}.tab[aria-current=true] svg{stroke:var(--acc)}
@@ -127,6 +127,7 @@ textarea{min-height:80px;resize:vertical}
 <section class="view" id="v-vecka"></section>
 <section class="view" id="v-plan"></section>
 <section class="view" id="v-inst"></section>
+<section class="view" id="v-gym"></section>
 <section class="view" id="v-tempo">
 <div class="card"><div class="sec"><h2>Tempo och puls</h2><span>LTHR 165 · max 184</span></div>
 <table><thead><tr><th>Zon</th><th>Tempo /km</th><th>Puls</th></tr></thead><tbody>
@@ -156,6 +157,7 @@ textarea{min-height:80px;resize:vertical}
 <button class="tab" data-v="idag" aria-current="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Idag</button>
 <button class="tab" data-v="vecka"><svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/></svg>Vecka</button>
 <button class="tab" data-v="plan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Plan</button>
+<button class="tab" data-v="gym"><svg viewBox="0 0 24 24"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg>Gym</button>
 <button class="tab" data-v="tempo"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Regler</button>
 </div></nav>
 
@@ -230,7 +232,7 @@ function hints(d){
   if(/vagn/.test(t))h.push("Med vagn: 5:40–6:30/km, under 135 slag.");
   if(/lugnt/.test(t)&&!/MP|steady/.test(t))h.push(d.di===2?"Dagen efter Hälle: lugnt, ≥ 5:20/km.":"Lugnt 5:00–5:35/km · 130–145 slag.");
   if(/strides|4x100/.test(t))h.push("Strides 6–8×20 s, avslappnat snabbt.");
-  if(/styrka/.test(t))h.push("Styrka: chins, armhävningar, axelpress, hip thrusts, RDL, utfallsböj.");
+  if(/styrka/.test(t))h.push("Styrka: "+nextGym()+". Se fliken Gym.");
   if(d.type==="long"&&d.km>=25&&d.wi>=7)h.push(d.wi>=15?"Energi: 70–90 g kh/h, samma gel som i loppet.":"Träna magen: 40–50 g kh/h, öka mot 70–90 i april.");
   if(/tävlingsfrukost/.test(t))h.push("Testa tävlingsfrukost: 2–3 g/kg kh ca 3 h före.");
   if(d.type==="long"&&!/MP/.test(t))h.push("Långpass, gärna med vagn och sällskap.");
@@ -364,7 +366,34 @@ function head(){
 }
 function renderRaces(){const el=document.getElementById("races");if(!el)return;
   el.innerHTML=(PLAN.races||[]).map(r=>{const dt=pd(r.date),past=dt<today;return '<tr style="'+(past?"opacity:.45":"")+'"><td>'+esc(r.name)+'</td><td class="n">'+fmt(dt)+(r.time?" "+esc(r.time):"")+'</td><td>'+esc(r.goal||"")+'</td></tr>'}).join("")}
-function render(){head();renderRaces();renderIdag();renderVecka();renderPlan();renderInst()}
+function gymLog(){return (S._gym&&S._gym.log)||[]}
+function nextGym(){const G=PLAN.gym;if(!G)return "Gym A";const l=gymLog();if(!l.length)return G.sessions[0].name;const last=l[l.length-1].id,i=G.sessions.findIndex(x=>x.id===last);return G.sessions[(i+1)%G.sessions.length].name}
+function renderGym(){
+  const el=document.getElementById("v-gym"),G=PLAN.gym;if(!el)return;
+  if(!G){el.innerHTML='<div class="card"><p>Inga gympass i planen än.</p></div>';return}
+  const d=todayD,bl=d?blockOf(d.wi):"Bas",l=gymLog(),nx=nextGym();
+  const wk=d?addD(START,d.wi*7):today,thisWk=l.filter(x=>pd(x.d)>=wk).length;
+  let h='<div class="card hero"><div class="lbl"><span>Nästa pass</span><span class="pill" style="--c:#9b7bff">'+esc(bl)+'</span></div>'
+   +'<div class="big" style="font-size:clamp(48px,16vw,72px)">'+esc(nx)+'</div>'
+   +'<p style="position:relative">'+esc((G.blocks&&G.blocks[bl])||"")+'</p>'
+   +'<div class="metrics" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="mt"><span>Denna vecka</span><b class="m">'+thisWk+' / 2</b></div><div class="mt"><span>Senast</span><b>'+(l.length?esc(l[l.length-1].id)+" · "+fmt(pd(l[l.length-1].d)):"–")+'</b></div></div></div>';
+  G.sessions.forEach(x=>{
+    const doneToday=l.some(y=>y.id===x.id&&y.d===TK);
+    h+='<div class="card" id="gym-'+esc(x.id)+'"><div class="sec"><h2>'+esc(x.name)+'</h2><span>'+esc(x.sub||"")+'</span></div>'
+     +'<table><thead><tr><th>Övning</th><th>Set × reps</th></tr></thead><tbody>'
+     +x.ex.map(e=>'<tr><td><b style="font-weight:600">'+esc(e[0])+'</b>'+(e[2]?'<div class="note" style="margin:2px 0 0">'+esc(e[2])+'</div>':'')+'</td><td class="n">'+esc(e[1])+'</td></tr>').join("")
+     +'</tbody></table><button class="btn '+(doneToday?"done":"")+'" data-gym="'+esc(x.id)+'">'+(doneToday?"✓ "+esc(x.name)+" klart idag":"Klar med "+esc(x.name))+'</button></div>';
+  });
+  h+='<div class="card"><div class="sec"><h2>Regler</h2></div>'+(G.rules||[]).map(r=>'<div class="rule" style="grid-template-columns:14px minmax(0,1fr)"><b>·</b><span>'+esc(r)+'</span></div>').join("")+'</div>'
+   +'<p class="note">'+esc(G.note||"")+'</p>';
+  el.innerHTML=h;
+}
+function toggleGym(id){
+  const l=gymLog().slice(),i=l.findIndex(y=>y.id===id&&y.d===TK);
+  if(i>=0)l.splice(i,1);else l.push({id,d:TK});
+  S._gym={log:l.slice(-60)};save("_gym");render();
+}
+function render(){head();renderGym();renderRaces();renderIdag();renderVecka();renderPlan();renderInst()}
 function toggle(k){const d=byKey[k];if(!d)return;S[k]={...(S[k]||{}),done:!isDone(d)};save(k);render()}
 function show(v){document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));window.scrollTo(0,0);drawRhr();drawVol()}
 
@@ -373,6 +402,7 @@ document.addEventListener("click",e=>{
   const t=e.target;
   if(t.id==="tg"){toggle(sel||TK);return}
   if(t.id==="back"){sel=null;renderIdag();return}
+  const gb=t.closest("[data-gym]");if(gb){toggleGym(gb.dataset.gym);return}
   if(t.closest("#stbtn")){show("inst");return}
   if(t.id==="sc"){connect().catch(e=>{stravaState="kunde inte starta inloggningen ("+e.message+")";render()});return}
   if(t.id==="su"){loadRuns();return}
@@ -401,7 +431,7 @@ function renderInst(){
    +(handoff?'<div class="alert">Kopplingen gjordes i Safari, inte i appen på hemskärmen. Tryck Kopiera, öppna Sub 3 från hemskärmen, gå hit och klistra in koden.<button class="btn ghost" id="hc" style="margin-top:10px">Kopiera kopplingskod</button></div>':'')
    +(!tok?'<details style="margin-top:12px"><summary class="note" style="cursor:pointer">Har du en kopplingskod?</summary><input class="inp" id="hi" placeholder="Klistra in kopplingskoden" autocomplete="off"><button class="btn ghost" id="hp">Använd koden</button></details>':'')
    +'</div>'
-   +'<div class="card"><div class="sec"><h2>Backup</h2><span>avbockningar</span></div>'
+   +'<div class="card"><div class="sec"><h2>Backup</h2><span>avbockningar och gym</span></div>'
    +'<p class="note" style="margin-top:0">Sparas bara på den här telefonen. Kopiera en backup ibland, till exempel till Anteckningar.</p>'
    +'<button class="btn ghost" id="bc">Kopiera backup</button><textarea id="bt" placeholder="Klistra in en backup här"></textarea><button class="btn ghost" id="bi">Läs in backup</button></div>'
    +'<p class="note">Plan '+esc(PLAN.version||"")+' · '+W.length+' veckor. Planen hämtas automatiskt när den ändras.</p>';
