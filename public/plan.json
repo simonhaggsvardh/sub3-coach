@@ -1,5 +1,5 @@
 {
- "version": "2026-12-14",
+ "version": "2026-12-14b",
  "start": "2026-12-07",
  "race": "2027-05-29",
  "raceTime": "12:00",
@@ -27,12 +27,44 @@
   }
  ],
  "gym": {
-  "note": "Två pass i veckan, A och B växelvis. A är det tyngre passet och görs efter ett lugnt pass. B är kortare och går att göra hemma.",
+  "note": "Två pass i veckan. A är det lätta passet efter ett lugnt pass, B är det tunga efter tröskeln. Hårda dagar hårda, lugna dagar lugna.",
   "sessions": [
    {
     "id": "A",
     "name": "Gym A",
-    "sub": "Tyngre · ca 40 min",
+    "sub": "Lätt · 30–40 min, efter lugna passet",
+    "ex": [
+     [
+      "Hip thrusts",
+      "3 × 8–12",
+      "Paus 1 s i toppen."
+     ],
+     [
+      "Bakåtutfall",
+      "3 × 8 / ben",
+      "Kontrollerat, lätt vikt."
+     ],
+     [
+      "Armhävningar",
+      "3 × max − 2",
+      "Stoppa 2 reps före utmattning."
+     ],
+     [
+      "Chins",
+      "3 × max − 2",
+      "Lättare än i B."
+     ],
+     [
+      "Sidoplanka",
+      "2 × 30–45 s / sida",
+      "Rak linje fot–axel."
+     ]
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Gym B",
+    "sub": "Tungt · ca 40 min, efter tröskeln",
     "ex": [
      [
       "RDL",
@@ -58,38 +90,6 @@
       "Enbens tåhävning",
       "3 × 12–15 / ben",
       "Långsamt ner, gärna med vikt."
-     ]
-    ]
-   },
-   {
-    "id": "B",
-    "name": "Gym B",
-    "sub": "Kortare · 30–40 min, funkar hemma",
-    "ex": [
-     [
-      "Hip thrusts",
-      "3 × 8–12",
-      "Paus 1 s i toppen."
-     ],
-     [
-      "Bakåtutfall",
-      "3 × 8 / ben",
-      "Kontrollerat, lätt vikt."
-     ],
-     [
-      "Armhävningar",
-      "3 × max − 2",
-      "Stoppa 2 reps före utmattning."
-     ],
-     [
-      "Chins",
-      "3 × max − 2",
-      "Lättare än i A."
-     ],
-     [
-      "Sidoplanka",
-      "2 × 30–45 s / sida",
-      "Rak linje fot–axel."
      ]
     ]
    }
