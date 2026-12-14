@@ -1,5 +1,5 @@
 {
- "version": "2026-12-14b",
+ "version": "2026-12-14c",
  "start": "2026-12-07",
  "race": "2027-05-29",
  "raceTime": "12:00",
@@ -27,7 +27,7 @@
   }
  ],
  "gym": {
-  "note": "Två pass i veckan. A är det lätta passet efter ett lugnt pass, B är det tunga efter tröskeln. Hårda dagar hårda, lugna dagar lugna.",
+  "note": "Gym A (lätt) på måndag efter lugna passet. Gym B (tungt) på torsdag efter tröskeln, samma dag men inte direkt före. Fredag är vila. Inget Gym B de sista 10 dagarna före maran.",
   "sessions": [
    {
     "id": "A",
@@ -115,7 +115,7 @@
     "8 lugnt",
     "Hälle 12,6",
     "10 lugnt",
-    "2x15' tröskel 4:03–4:06, 3' vila (12)",
+    "2x15' tröskel 4:03–4:06, 3' vila (12) + Gym B",
     "Vila",
     "22 lugnt",
     "8 vagn"
@@ -126,11 +126,11 @@
    "km": 66,
    "tag": "",
    "days": [
-    "5 lugnt + styrka",
+    "5 lugnt + Gym A",
     "Hälle 13",
     "8 lugnt",
-    "4x8' tröskel, 75\" vila (11)",
-    "Vila / styrka",
+    "4x8' tröskel, 75\" vila (11) + Gym B",
+    "Vila",
     "24, sista 5 steady 4:40",
     "5 lugnt/vagn"
    ]
@@ -140,11 +140,11 @@
    "km": 55,
    "tag": "Avlast",
    "days": [
-    "4 lugnt + styrka",
+    "4 lugnt + Gym A",
     "Hälle (kort, jul) 11",
     "6 lugnt",
-    "20' tröskel (10)",
-    "Vila / styrka",
+    "20' tröskel (10) + Gym B",
+    "Vila",
     "20 lugnt/vagn",
     "4 lugnt/vagn"
    ]
@@ -154,11 +154,11 @@
    "km": 68,
    "tag": "",
    "days": [
-    "6 lugnt + styrka",
+    "6 lugnt + Gym A",
     "Hälle 13",
     "8 lugnt",
-    "3x12' tröskel, 2' vila (12)",
-    "Vila / styrka",
+    "3x12' tröskel, 2' vila (12) + Gym B",
+    "Vila",
     "24 lugnt",
     "5 lugnt/vagn"
    ]
@@ -168,11 +168,11 @@
    "km": 72,
    "tag": "",
    "days": [
-    "7 lugnt + styrka",
+    "7 lugnt + Gym A",
     "Hälle 13",
     "9 lugnt",
-    "2x15' tröskel, 3' vila (12)",
-    "Vila / styrka",
+    "2x15' tröskel, 3' vila (12) + Gym B",
+    "Vila",
     "25, sista 6 steady",
     "6 lugnt/vagn"
    ]
@@ -182,11 +182,11 @@
    "km": 75,
    "tag": "",
    "days": [
-    "8 lugnt + styrka",
+    "8 lugnt + Gym A",
     "Hälle 13",
     "11 lugnt",
-    "5x6' tröskel + 6 strides (11)",
-    "Vila / styrka",
+    "5x6' tröskel + 6 strides (11) + Gym B",
+    "Vila",
     "26 m 3x3 km MP",
     "6 lugnt/vagn"
    ]
@@ -196,11 +196,11 @@
    "km": 62,
    "tag": "Avlast",
    "days": [
-    "6 lugnt + styrka",
+    "6 lugnt + Gym A",
     "Hälle 12",
     "8 lugnt",
-    "20' tröskel (10)",
-    "Vila / styrka",
+    "20' tröskel (10) + Gym B",
+    "Vila",
     "20 lugnt",
     "6 lugnt/vagn"
    ]
@@ -210,11 +210,11 @@
    "km": 77,
    "tag": "",
    "days": [
-    "8 lugnt + styrka",
+    "8 lugnt + Gym A",
     "Hälle 13",
     "11 lugnt",
-    "3x12' tröskel (12)",
-    "Vila / styrka",
+    "3x12' tröskel (12) + Gym B",
+    "Vila",
     "27 m 2x5 km MP",
     "6 lugnt/vagn"
    ]
@@ -224,11 +224,11 @@
    "km": 80,
    "tag": "",
    "days": [
-    "8 lugnt + styrka",
+    "8 lugnt + Gym A",
     "Hälle 13",
     "11 lugnt",
-    "8 km MP (12)",
-    "Vila / styrka",
+    "8 km MP (12) + Gym B",
+    "Vila",
     "28 progressivt sista 5",
     "8 lugnt/vagn"
    ]
@@ -238,11 +238,11 @@
    "km": 84,
    "tag": "",
    "days": [
-    "9 lugnt + styrka",
+    "9 lugnt + Gym A",
     "Hälle 14",
     "12 lugnt",
-    "4x10' tröskel (13)",
-    "Vila / styrka",
+    "4x10' tröskel (13) + Gym B",
+    "Vila",
     "28 m 3x5 km MP",
     "8 lugnt/vagn"
    ]
@@ -252,11 +252,11 @@
    "km": 68,
    "tag": "Avlast",
    "days": [
-    "7 lugnt + styrka",
+    "7 lugnt + Gym A",
     "Hälle 12",
     "10 lugnt",
-    "2x15' tröskel (11)",
-    "Vila / styrka",
+    "2x15' tröskel (11) + Gym B",
+    "Vila",
     "22 lugnt",
     "6 lugnt/vagn"
    ]
@@ -266,11 +266,11 @@
    "km": 85,
    "tag": "",
    "days": [
-    "8 lugnt + styrka",
+    "8 lugnt + Gym A",
     "Hälle 14",
     "11 lugnt",
-    "10 km MP (14)",
-    "Vila / styrka",
+    "10 km MP (14) + Gym B",
+    "Vila",
     "30 lugnt",
     "8 lugnt/vagn"
    ]
@@ -280,11 +280,11 @@
    "km": 88,
    "tag": "Kontrollpunkt",
    "days": [
-    "10 lugnt + styrka",
+    "10 lugnt + Gym A",
     "Hälle 14",
     "13 lugnt",
-    "5x2 km tröskel, 90\" vila (14)",
-    "Vila / styrka",
+    "5x2 km tröskel, 90\" vila (14) + Gym B",
+    "Vila",
     "29 m 2x7 km MP",
     "8 lugnt/vagn"
    ]
@@ -294,11 +294,11 @@
    "km": 70,
    "tag": "Avlast + test",
    "days": [
-    "10 lugnt + styrka",
+    "10 lugnt + Gym A",
     "Hälle 12",
     "11 lugnt",
-    "3x10' tröskel (11)",
-    "Vila / styrka",
+    "3x10' tröskel (11) + Gym B",
+    "Vila",
     "5K-test/parkrun (8)",
     "18 lugnt"
    ]
@@ -308,11 +308,11 @@
    "km": 88,
    "tag": "",
    "days": [
-    "8 lugnt + styrka",
+    "8 lugnt + Gym A",
     "Hälle 14",
     "11 lugnt",
-    "12 km MP (16)",
-    "Vila / styrka",
+    "12 km MP (16) + Gym B",
+    "Vila",
     "32 lugnt",
     "7 lugnt/vagn"
    ]
@@ -322,11 +322,11 @@
    "km": 92,
    "tag": "",
    "days": [
-    "11 lugnt + styrka",
+    "11 lugnt + Gym A",
     "Hälle 14",
     "14 lugnt",
-    "3x3 km tröskel (13)",
-    "Vila / styrka",
+    "3x3 km tröskel (13) + Gym B",
+    "Vila",
     "30 m 3x6 km MP",
     "10 lugnt/vagn"
    ]
@@ -336,11 +336,11 @@
    "km": 90,
    "tag": "",
    "days": [
-    "9 lugnt + styrka",
+    "9 lugnt + Gym A",
     "Hälle 14",
     "12 lugnt",
-    "14 km MP (18)",
-    "Vila / styrka",
+    "14 km MP (18) + Gym B",
+    "Vila",
     "30, sista 10 MP",
     "7 lugnt/vagn"
    ]
@@ -350,7 +350,7 @@
    "km": 72,
    "tag": "Minitaper",
    "days": [
-    "12 lugnt + styrka",
+    "12 lugnt + Gym A",
     "Hälle (halv) 11",
     "10 lugnt",
     "6x1 km 10K-fart, lätt (10)",
@@ -364,11 +364,11 @@
    "km": 90,
    "tag": "",
    "days": [
-    "10 lugnt + styrka",
+    "10 lugnt + Gym A",
     "Hälle 14",
     "13 lugnt",
-    "4x10' tröskel (13)",
-    "Vila / styrka",
+    "4x10' tröskel (13) + Gym B",
+    "Vila",
     "32 m 16 km MP, gel",
     "8 lugnt/vagn"
    ]
@@ -378,11 +378,11 @@
    "km": 93,
    "tag": "Topp",
    "days": [
-    "9 lugnt + styrka",
+    "9 lugnt + Gym A",
     "Hälle 14",
     "12 lugnt",
-    "12 km MP (16)",
-    "Vila / styrka",
+    "12 km MP (16) + Gym B",
+    "Vila",
     "33 lugnt + strides",
     "9 lugnt/vagn"
    ]
@@ -392,11 +392,11 @@
    "km": 75,
    "tag": "Avlast",
    "days": [
-    "9 lugnt + styrka",
+    "9 lugnt + Gym A",
     "Hälle 12",
     "12 lugnt",
-    "3x10' tröskel (11)",
-    "Vila / styrka",
+    "3x10' tröskel (11) + Gym B",
+    "Vila",
     "24 lugnt",
     "7 lugnt/vagn"
    ]
@@ -406,11 +406,11 @@
    "km": 90,
    "tag": "",
    "days": [
-    "9 lugnt + styrka",
+    "9 lugnt + Gym A",
     "Hälle 14",
     "8 lugnt",
-    "2x6 km MP (16)",
-    "Vila / styrka",
+    "2x6 km MP (16) + Gym B",
+    "Vila",
     "34 m 20 km MP, tävlingsfrukost",
     "9 lugnt/vagn"
    ]
@@ -420,11 +420,11 @@
    "km": 72,
    "tag": "Nedtrappning",
    "days": [
-    "7 lugnt + styrka",
+    "7 lugnt + Gym A",
     "Hälle 13",
     "8 lugnt",
-    "3x3 km tröskel (13)",
-    "Vila / styrka",
+    "3x3 km tröskel (13) + Gym B",
+    "Vila",
     "24 m 8 km MP",
     "7 lugnt/vagn"
    ]
@@ -434,7 +434,7 @@
    "km": 60,
    "tag": "Göteborgsvarvet",
    "days": [
-    "6 lugnt + lätt styrka",
+    "6 lugnt + lätt Gym A",
     "Hälle halvt (10)",
     "7 lugnt",
     "5 km MP + strides (11)",

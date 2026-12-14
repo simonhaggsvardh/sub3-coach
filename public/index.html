@@ -232,7 +232,7 @@ function hints(d){
   if(/vagn/.test(t))h.push("Med vagn: 5:40–6:30/km, under 135 slag.");
   if(/lugnt/.test(t)&&!/MP|steady/.test(t))h.push(d.di===2?"Dagen efter Hälle: lugnt, ≥ 5:20/km.":"Lugnt 5:00–5:35/km · 130–145 slag.");
   if(/strides|4x100/.test(t))h.push("Strides 6–8×20 s, avslappnat snabbt.");
-  if(/styrka/.test(t))h.push("Styrka: "+nextGym()+". Se fliken Gym.");
+  {const gm=t.match(/Gym ([AB])/);if(gm){const g=PLAN.gym&&PLAN.gym.sessions.find(x=>x.id===gm[1]);h.push((g?g.name+": "+g.ex.map(e=>e[0]).join(", "):"Gym "+gm[1])+". Se fliken Gym."+(bl==="Nedtrappning"?" Lätta set.":""))}}
   if(d.type==="long"&&d.km>=25&&d.wi>=7)h.push(d.wi>=15?"Energi: 70–90 g kh/h, samma gel som i loppet.":"Träna magen: 40–50 g kh/h, öka mot 70–90 i april.");
   if(/tävlingsfrukost/.test(t))h.push("Testa tävlingsfrukost: 2–3 g/kg kh ca 3 h före.");
   if(d.type==="long"&&!/MP/.test(t))h.push("Långpass, gärna med vagn och sällskap.");
@@ -367,14 +367,15 @@ function head(){
 function renderRaces(){const el=document.getElementById("races");if(!el)return;
   el.innerHTML=(PLAN.races||[]).map(r=>{const dt=pd(r.date),past=dt<today;return '<tr style="'+(past?"opacity:.45":"")+'"><td>'+esc(r.name)+'</td><td class="n">'+fmt(dt)+(r.time?" "+esc(r.time):"")+'</td><td>'+esc(r.goal||"")+'</td></tr>'}).join("")}
 function gymLog(){return (S._gym&&S._gym.log)||[]}
-function nextGym(){const G=PLAN.gym;if(!G)return "Gym A";const l=gymLog();if(!l.length)return G.sessions[0].name;const last=l[l.length-1].id,i=G.sessions.findIndex(x=>x.id===last);return G.sessions[(i+1)%G.sessions.length].name}
+function nextGym(){for(const d of DAYS){if(d.date<today)continue;const m=d.t.match(/Gym ([AB])/);if(m&&!gymLog().some(y=>y.id===m[1]&&y.d===d.k))return "Gym "+m[1]+(d.k===TK?" idag":" "+DL[d.di])}return nextGymAlt()}
+function nextGymAlt(){const G=PLAN.gym;if(!G)return "Gym A";const l=gymLog();if(!l.length)return G.sessions[0].name;const last=l[l.length-1].id,i=G.sessions.findIndex(x=>x.id===last);return G.sessions[(i+1)%G.sessions.length].name}
 function renderGym(){
   const el=document.getElementById("v-gym"),G=PLAN.gym;if(!el)return;
   if(!G){el.innerHTML='<div class="card"><p>Inga gympass i planen än.</p></div>';return}
   const d=todayD,bl=d?blockOf(d.wi):"Bas",l=gymLog(),nx=nextGym();
   const wk=d?addD(START,d.wi*7):today,thisWk=l.filter(x=>pd(x.d)>=wk).length;
   let h='<div class="card hero"><div class="lbl"><span>Nästa pass</span><span class="pill" style="--c:#9b7bff">'+esc(bl)+'</span></div>'
-   +'<div class="big" style="font-size:clamp(48px,16vw,72px)">'+esc(nx)+'</div>'
+   +'<div class="big" style="font-size:clamp(48px,16vw,72px)">'+esc(nx.slice(0,5))+'<small>'+esc(nx.slice(6))+'</small></div>'
    +'<p style="position:relative">'+esc((G.blocks&&G.blocks[bl])||"")+'</p>'
    +'<div class="metrics" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="mt"><span>Denna vecka</span><b class="m">'+thisWk+' / 2</b></div><div class="mt"><span>Senast</span><b>'+(l.length?esc(l[l.length-1].id)+" · "+fmt(pd(l[l.length-1].d)):"–")+'</b></div></div></div>';
   G.sessions.forEach(x=>{

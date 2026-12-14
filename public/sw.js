@@ -1,5 +1,5 @@
 // Offline-stöd. Sidan och planen hämtas från nätet först, cache om nätet saknas.
-const C = "sub3-v5";
+const C = "sub3-v6";
 const SHELL = ["/", "/plan.json", "/manifest.webmanifest", "/icons/apple-touch-icon.png", "/icons/icon-192.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(C).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
